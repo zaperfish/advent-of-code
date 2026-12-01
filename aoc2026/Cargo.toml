@@ -1,0 +1,8 @@
+[package]
+name = "aoc2026"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+aoc-rust = "0.1.7"
+itertools = "0.15.0"
