@@ -9,6 +9,13 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8e369f36a83115722404ec3c143b515188f3f1248077602528b89da18d9355ba"
 
 [[package]]
+name = "aoc2016"
+version = "0.1.0"
+dependencies = [
+ "aoc-rust",
+]
+
+[[package]]
 name = "aoc2026"
 version = "0.1.0"
 dependencies = [
