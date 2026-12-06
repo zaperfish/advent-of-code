@@ -30,19 +30,19 @@ fn part_one(input: &str) -> Option<impl Display> {
 
 fn part_two(input: &str) -> Option<impl Display> {
     let graph = parse_graph(input);
-    let mut coords = vec![(1, (47, 30)), (2, (29, 59)), (3, (56, 35))];
+    let mut anchors = vec![(1, (47, 30)), (2, (29, 59)), (3, (56, 35))];
 
     for (&u, _) in &graph {
-        let res = multilateration_manhattan(2026, &graph, &coords);
+        let res = multilateration_manhattan(2026, &graph, &anchors);
         if res.len() == 1 {
             let &(x, y) = res.iter().next().unwrap();
             return Some(format!("{x},{y}"));
         }
 
-        let next = multilateration_manhattan(u, &graph, &coords);
+        let next = multilateration_manhattan(u, &graph, &anchors);
         if next.len() == 1 {
             let &(x, y) = next.iter().next().unwrap();
-            coords.push((u, (x, y)));
+            anchors.push((u, (x, y)));
         }
     }
 
