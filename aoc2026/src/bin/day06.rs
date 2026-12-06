@@ -36,7 +36,7 @@ fn part_two(input: &str) -> Option<impl Display> {
         let res = trilaterate_manhattan(2026, &graph, &coords);
         if res.len() == 1 {
             let &(x, y) = res.iter().next().unwrap();
-            return Some(format!("{},{}", x, y));
+            return Some(format!("{x},{y}"));
         }
 
         let next = trilaterate_manhattan(u, &graph, &coords);
