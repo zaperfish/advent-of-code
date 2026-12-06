@@ -32,7 +32,7 @@ fn part_two(input: &str) -> Option<impl Display> {
     let graph = parse_graph(input);
     let mut anchors = vec![(1, (47, 30)), (2, (29, 59)), (3, (56, 35))];
 
-    for (&u, _) in &graph {
+    for &u in graph.keys() {
         let res = multilateration_manhattan(2026, &graph, &anchors);
         if res.len() == 1 {
             let &(x, y) = res.iter().next().unwrap();
@@ -55,22 +55,18 @@ fn multilateration_manhattan(
     anchors: &[(usize, (i64, i64))],
 ) -> HashSet<(i64, i64)> {
     let distances = bfs(target, graph);
-    let mut coords = HashSet::new();
+    let mut coords = manhattan_ring(anchors[0].1, distances[&anchors[0].0] as i64);
 
-    for &(u, (x, y)) in anchors {
+    for &(u, (x, y)) in anchors.iter().skip(1) {
         let set = manhattan_ring((x, y), distances[&u] as i64);
-        if coords.is_empty() {
-            coords = set;
-        } else {
-            coords = coords.intersection(&set).copied().collect();
-        }
+        coords.retain(|p| set.contains(p));
     }
 
     coords
 }
 
 fn bfs(start: usize, graph: &HashMap<usize, Vec<usize>>) -> HashMap<usize, u32> {
-    let mut visited = HashSet::new();
+    let mut visited = HashSet::from([start]);
     let mut queue = VecDeque::from([(start, 0u32)]);
     let mut distances: HashMap<usize, u32> = HashMap::new();
 
