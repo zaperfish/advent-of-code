@@ -33,13 +33,13 @@ fn part_two(input: &str) -> Option<impl Display> {
     let mut coords = vec![(1, (47, 30)), (2, (29, 59)), (3, (56, 35))];
 
     for (&u, _) in &graph {
-        let res = trilaterate_manhattan(2026, &graph, &coords);
+        let res = multilateration_manhattan(2026, &graph, &coords);
         if res.len() == 1 {
             let &(x, y) = res.iter().next().unwrap();
             return Some(format!("{x},{y}"));
         }
 
-        let next = trilaterate_manhattan(u, &graph, &coords);
+        let next = multilateration_manhattan(u, &graph, &coords);
         if next.len() == 1 {
             let &(x, y) = next.iter().next().unwrap();
             coords.push((u, (x, y)));
@@ -49,7 +49,7 @@ fn part_two(input: &str) -> Option<impl Display> {
     panic!("expected answer");
 }
 
-fn trilaterate_manhattan(
+fn multilateration_manhattan(
     target: usize,
     graph: &HashMap<usize, Vec<usize>>,
     anchors: &[(usize, (i64, i64))],
