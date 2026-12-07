@@ -6,7 +6,7 @@ use std::{
 aoc_rust::solution!(2026, 5);
 
 fn part_one(input: &str) -> Option<impl Display> {
-    let buttons: HashSet<Button> = input.split(" ").map(|s| Button::from(s)).collect();
+    let buttons: HashSet<Button> = input.split(" ").map(Button::from).collect();
     let mut seen = HashSet::new();
     let mut queue = VecDeque::from([(0u32, 0u8)]);
 
@@ -24,7 +24,7 @@ fn part_one(input: &str) -> Option<impl Display> {
 }
 
 fn part_two(input: &str) -> Option<impl Display> {
-    let buttons: HashSet<Button> = input.split(" ").map(|s| Button::from(s)).collect();
+    let buttons: HashSet<Button> = input.split(" ").map(Button::from).collect();
     let mut seen = HashSet::new();
     let mut queue = VecDeque::from([0u32]);
 
