@@ -5,7 +5,7 @@ aoc_rust::solution!(2026, 7);
 type Point = (i64, i64);
 
 fn part_one(input: &str) -> Option<impl Display> {
-    let equations: Vec<Equation> = input.lines().map(|l| Equation::from(l)).collect();
+    let equations: Vec<Equation> = input.lines().map(Equation::from).collect();
 
     let p = solve_for("SHOVEL", &equations)?;
 
@@ -13,7 +13,7 @@ fn part_one(input: &str) -> Option<impl Display> {
 }
 
 fn part_two(input: &str) -> Option<impl Display> {
-    let equations: Vec<Equation> = input.lines().map(|l| Equation::from(l)).collect();
+    let equations: Vec<Equation> = input.lines().map(Equation::from).collect();
 
     let p = solve_for("X", &equations)?;
 
@@ -133,8 +133,8 @@ fn rref(m: &mut [Vec<Frac>], n: usize) -> Option<Vec<Option<usize>>> {
         row += 1;
     }
 
-    for r in row..m.len() {
-        if m[r][n..].iter().any(|v| !v.is_zero()) {
+    for r in m.iter().skip(row) {
+        if r.iter().skip(n).any(|v| !v.is_zero()) {
             return None;
         }
     }
