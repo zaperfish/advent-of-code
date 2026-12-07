@@ -1,5 +1,6 @@
 use std::collections::HashMap;
 use std::collections::HashSet;
+use std::fmt::Display;
 
 aoc_rust::solution!(2015, 9);
 
@@ -23,7 +24,7 @@ fn dfs<'a>(graph: &'a Graph, seen: &mut HashSet<&'a str>, start: &str) -> u32 {
     min_dist
 }
 
-fn part_one(input: &str) -> Option<u64> {
+fn part_one(input: &str) -> Option<impl Display> {
     let mut graph: Graph = HashMap::new();
     for line in input.lines() {
         let (route, dist) = line.split_once(" = ").unwrap();
@@ -39,7 +40,7 @@ fn part_one(input: &str) -> Option<u64> {
         min_dist = min_dist.min(dist);
     }
 
-    Some(min_dist as u64)
+    Some(min_dist)
 }
 
 fn dfs_longest<'a>(graph: &'a Graph, seen: &mut HashSet<&'a str>, start: &str) -> u32 {
@@ -60,7 +61,7 @@ fn dfs_longest<'a>(graph: &'a Graph, seen: &mut HashSet<&'a str>, start: &str) -
     max_dist
 }
 
-fn part_two(input: &str) -> Option<u64> {
+fn part_two(input: &str) -> Option<impl Display> {
     let mut graph: Graph = HashMap::new();
     for line in input.lines() {
         let (route, dist) = line.split_once(" = ").unwrap();
@@ -76,5 +77,5 @@ fn part_two(input: &str) -> Option<u64> {
         max_dist = max_dist.max(dist);
     }
 
-    Some(max_dist as u64)
+    Some(max_dist)
 }

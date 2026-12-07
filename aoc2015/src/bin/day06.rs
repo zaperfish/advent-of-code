@@ -1,3 +1,5 @@
+use std::fmt::Display;
+
 aoc_rust::solution!(2015, 6);
 
 enum Action {
@@ -36,7 +38,7 @@ fn parse_line(l: &str) -> Instruction {
     }
 }
 
-fn part_one(input: &str) -> Option<u64> {
+fn part_one(input: &str) -> Option<impl Display> {
     let instructions: Vec<Instruction> = input.lines().map(parse_line).collect();
     let mut grid: [[bool; 1000]; 1000] = [[false; 1000]; 1000];
     for ins in instructions {
@@ -66,10 +68,10 @@ fn part_one(input: &str) -> Option<u64> {
         }
     }
 
-    Some(grid.iter().flatten().filter(|&&light| light).count() as u64)
+    Some(grid.iter().flatten().filter(|&&light| light).count())
 }
 
-fn part_two(input: &str) -> Option<u64> {
+fn part_two(input: &str) -> Option<impl Display> {
     let instructions: Vec<Instruction> = input.lines().map(parse_line).collect();
     let mut grid: [[u32; 1000]; 1000] = [[0; 1000]; 1000];
     for ins in instructions {
@@ -99,5 +101,5 @@ fn part_two(input: &str) -> Option<u64> {
         }
     }
 
-    Some(grid.iter().flatten().sum::<u32>() as u64)
+    Some(grid.iter().flatten().sum::<u32>())
 }

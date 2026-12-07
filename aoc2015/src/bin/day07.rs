@@ -1,4 +1,5 @@
 use std::collections::HashMap;
+use std::fmt::Display;
 
 aoc_rust::solution!(2015, 7);
 
@@ -58,11 +59,11 @@ fn parse_expr(s: &str) -> Expr {
 fn eval(circuit: &HashMap<String, Expr>, cache: &mut HashMap<String, u16>, src: &Source) -> u16 {
     match src {
         Source::Value(v) => {
-            return v.clone();
+            return *v;
         }
         Source::Identifier(wire) => {
             if let Some(v) = cache.get(wire) {
-                return v.clone();
+                return *v;
             };
 
             let expr = circuit.get(wire).unwrap();
@@ -81,7 +82,7 @@ fn eval(circuit: &HashMap<String, Expr>, cache: &mut HashMap<String, u16>, src: 
     }
 }
 
-fn part_one(input: &str) -> Option<u64> {
+fn part_one(input: &str) -> Option<impl Display> {
     let circuit: HashMap<String, Expr> = input
         .lines()
         .map(|l| l.split_once("->").unwrap())
@@ -90,10 +91,14 @@ fn part_one(input: &str) -> Option<u64> {
 
     let mut cache: HashMap<String, u16> = HashMap::new();
 
-    Some(eval(&circuit, &mut cache, &Source::Identifier("a".to_string())) as u64)
+    Some(eval(
+        &circuit,
+        &mut cache,
+        &Source::Identifier("a".to_string()),
+    ))
 }
 
-fn part_two(input: &str) -> Option<u64> {
+fn part_two(input: &str) -> Option<impl Display> {
     let mut circuit: HashMap<String, Expr> = input
         .lines()
         .map(|l| l.split_once("->").unwrap())
@@ -103,10 +108,14 @@ fn part_two(input: &str) -> Option<u64> {
     let mut cache: HashMap<String, u16> = HashMap::new();
 
     let a = eval(&circuit, &mut cache, &Source::Identifier("a".to_string()));
-    let b = circuit.get_mut(&"b".to_string()).unwrap();
+    let b = circuit.get_mut("b").unwrap();
     *b = Expr::Direct(Source::Value(a));
 
     cache.clear();
 
-    Some(eval(&circuit, &mut cache, &Source::Identifier("a".to_string())) as u64)
+    Some(eval(
+        &circuit,
+        &mut cache,
+        &Source::Identifier("a".to_string()),
+    ))
 }

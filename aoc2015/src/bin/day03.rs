@@ -1,8 +1,9 @@
 use std::collections::HashSet;
+use std::fmt::Display;
 
 aoc_rust::solution!(2015, 3);
 
-fn part_one(input: &str) -> Option<u64> {
+fn part_one(input: &str) -> Option<impl Display> {
     let mut set = HashSet::new();
 
     let mut start = (0, 0);
@@ -19,10 +20,10 @@ fn part_one(input: &str) -> Option<u64> {
         set.insert(start);
     }
 
-    Some(set.len() as u64)
+    Some(set.len())
 }
 
-fn part_two(input: &str) -> Option<u64> {
+fn part_two(input: &str) -> Option<impl Display> {
     let mut set = HashSet::new();
 
     let mut santa = (0, 0);
@@ -42,5 +43,5 @@ fn part_two(input: &str) -> Option<u64> {
         set.insert(*walker);
         toggle = !toggle;
     }
-    Some(set.len() as u64)
+    Some(set.len())
 }

@@ -1,4 +1,5 @@
 use std::collections::HashSet;
+use std::fmt::Display;
 
 aoc_rust::solution!(2015, 11);
 
@@ -47,13 +48,11 @@ fn next_pw(pw: &str) -> String {
     }
 }
 
-fn part_one(input: &str) -> Option<String> {
-    let password = input.trim().to_string();
-    Some(next_pw(&password))
+fn part_one(input: &str) -> Option<impl Display> {
+    Some(next_pw(input.trim()))
 }
 
-fn part_two(input: &str) -> Option<String> {
-    let password = input.trim().to_string();
-    let pw = next_pw(&password);
+fn part_two(input: &str) -> Option<impl Display> {
+    let pw = next_pw(input.trim());
     Some(next_pw(&pw))
 }

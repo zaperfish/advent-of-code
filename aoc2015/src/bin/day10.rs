@@ -1,3 +1,5 @@
+use std::fmt::Display;
+
 aoc_rust::solution!(2015, 10);
 
 fn look_and_say(s: &str) -> String {
@@ -22,7 +24,7 @@ fn look_and_say(s: &str) -> String {
     res
 }
 
-fn part_one(input: &str) -> Option<u64> {
+fn part_one(input: &str) -> Option<impl Display> {
     let mut line = input.trim().to_string();
 
     for _ in 0..40 {
@@ -30,10 +32,10 @@ fn part_one(input: &str) -> Option<u64> {
     }
 
     debug!("{line}");
-    Some(line.len() as u64)
+    Some(line.len())
 }
 
-fn part_two(input: &str) -> Option<u64> {
+fn part_two(input: &str) -> Option<impl Display> {
     let mut line = input.trim().to_string();
 
     for _ in 0..50 {
@@ -41,5 +43,5 @@ fn part_two(input: &str) -> Option<u64> {
     }
 
     debug!("{line}");
-    Some(line.len() as u64)
+    Some(line.len())
 }
