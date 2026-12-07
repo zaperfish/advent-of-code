@@ -1,0 +1,11 @@
+[package]
+name = "aoc2015"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+aoc-rust = "0.3.0"
+fancy-regex = "0.20.2"
+hex = "0.4.3"
+md5 = "0.8.1"
+regex = "1.13.2"
