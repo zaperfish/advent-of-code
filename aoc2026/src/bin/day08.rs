@@ -4,17 +4,12 @@ aoc_rust::solution!(2026, 8);
 
 fn part_one(input: &str) -> Option<impl Display> {
     let (seed, start, len) = parse(input);
-    let mut s = String::from_utf8(seed.to_vec()).unwrap();
 
-    for i in 0.. {
-        if s.len() >= start + len {
-            break;
-        }
-        let append: String = s[i..=(i + i)].to_string().chars().rev().collect();
-        s.push_str(&append);
-    }
+    let password: String = ((start - 1)..(start - 1 + len))
+        .map(|i| map(i as u128, seed) as char)
+        .collect();
 
-    Some(s[(start - 1)..(start - 1 + len)].to_string())
+    Some(password)
 }
 
 fn part_two(input: &str) -> Option<impl Display> {
@@ -26,15 +21,6 @@ fn part_two(input: &str) -> Option<impl Display> {
         .collect();
 
     Some(password)
-}
-
-fn parse(input: &str) -> (&[u8], usize, usize) {
-    let mut lines = input.lines();
-    let mut field = |prefix: &str| lines.next().unwrap().strip_prefix(prefix).unwrap();
-    let seed = field("Seed: ").as_bytes();
-    let start = field("Password start: ").parse().unwrap();
-    let length = field("Password length: ").parse().unwrap();
-    (seed, start, length)
 }
 
 fn map(mut i: u128, seed: &[u8]) -> u8 {
@@ -54,4 +40,12 @@ fn k(n: u128) -> u128 {
         k += 1;
     }
     k
+}
+
+fn parse(input: &str) -> (&[u8], usize, usize) {
+    let mut lines = input.lines().map(|l| l.split_once(": ").unwrap().1);
+    let seed = lines.next().unwrap();
+    let start: usize = lines.next().unwrap().parse().unwrap();
+    let len: usize = lines.next().unwrap().parse().unwrap();
+    (seed.as_bytes(), start, len)
 }
